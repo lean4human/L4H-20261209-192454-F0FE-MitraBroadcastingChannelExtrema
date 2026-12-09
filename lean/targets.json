@@ -24,6 +24,30 @@
           "value": "若有最高元，它可通过无扰动前复合生成广播该可观测量的所有信道。若有最低元，所有这些信道都可通过该运算得到它。两问检验广播信道集合是否具有这两种普适性中的任何一种。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonempty broadcasting excludes vacuous testing of extrema in an empty set. For positive dimension an empty family fails the identity-sum test. In dimension zero the unique map on the zero operator space supplies both extrema for each admitted family.",
+        "correspondence": {
+          "conclusion": "The conclusion is the disjunction of an actual greatest broadcasting channel and an actual least broadcasting channel for each eligible observable, with a fresh comparison witness available for every quantified channel.",
+          "correspondence": "A matrix basis gives the Fin-indexed input and tensor output. The trace-chain and the two component equalities are equivalent, and Theta acts on the input before the second channel. Density matrices span the operator space over the complex numbers, so channel equality on states extends to the Lean equality of maps.",
+          "definitions": "The manuscript expands finite POVMs, density matrices and finite-dimensional CPTP channels. Definition 3 and equation (5) give the two broadcasting trace constraints. Definition 8 and equation (22) give the nondisturbance constraint.",
+          "hypotheses": "The target ranges over finite-dimensional complex observables with finitely many outcomes and assumes a POVM and the existence of a broadcasting channel for that POVM.",
+          "reviewer": "site-review-rqJnPrBPuyKHYU0y9InZq2V3JqF5fHxDA_c7W1EZF14",
+          "scope": "This target covers precisely the pair of extremum questions in §III.A through the explicit pointwise disjunction in the frozen manuscript. A common counterexample disproves both universal existence claims. The paper supplies the questions, and TrureTuring supplies the later refutation.",
+          "source_statement": "Mitra §III.A, page 5, right column after Proposition 4 asks about a channel generating all others and a channel obtainable from all others. The opening item on page 9 repeats these questions."
+        },
+        "dependencies": "The target imports Mathlib for matrix positivity, finite sums, adjoint, trace and Kronecker product. Finite-dimensional Kraus representation relates these definitions to the paper, and Proposition 4 confirms the direction of precomposition.",
+        "domains": "Input operators are square complex matrices on Fin d, outcome labels range over Fin m, and broadcasting outputs are square matrices on Fin d × Fin d. Theta is a self-channel, while the rectangular Kraus matrices have input columns and output rows.",
+        "evidence": {
+          "audit_sha256": "4bb0533dc640e6d4740544184379c848af9641192f7f7e314654b6bfb6ff4e66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1e54d867ba7bfede4e672c16e655eeaffe2bedbef6bf1fda0ee5765f53ea2c5"
+        },
+        "nonvacuity": "The paper considers observables with channels that broadcast them. The fixed refutation exhibits a genuine broadcastable observable in dimension three with two outcomes, so the hypotheses can hold simultaneously.",
+        "preparer": "site-publication-8d2811afca5bf4e71555301517c4dec7cb05643a",
+        "reviewer": "site-review-rqJnPrBPuyKHYU0y9InZq2V3JqF5fHxDA_c7W1EZF14",
+        "source_sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434",
+        "target_digest": "28f8a982cc1928f0eac562dd6a212b3f53cb10a5412d363451a304afb4526ab2"
+      },
       "source": {
         "authors": [
           "Arindam Mitra"
@@ -34,7 +58,7 @@
         "revision": "8d2811afca5bf4e71555301517c4dec7cb05643a",
         "sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28f8a982cc1928f0eac562dd6a212b3f53cb10a5412d363451a304afb4526ab2"
     }
   }
