@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192454-F0FE-MitraBroadcastingChannelExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite-outcome observable $A$ on a finite-dimensional Hilbert space, let $\\mathscr{B}(A)$ be the nonempty set of all channels that broadcast $A$. For $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$, write $\\Lambda_1\\preceq_A\\Lambda_2$ if $\\Lambda_1=\\Lambda_2\\circ\\Theta$ for some channel $\\Theta$ that is nondisturbing for $A$.\n\nMitra asks whether $\\mathscr{B}(A)$ always has a highest element and whether it always has a lowest element. The joint Lean target asks whether every such $A$ has at least one of the two extrema. In symbols, does every such $A$ satisfy\n$$\n(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)\n\\ \\lor\\\n(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)?\n$$\nThe nondisturbing channel may depend on $\\Lambda$. A single observable with a nonempty broadcasting-channel set and neither extremum refutes this target and answers both questions in the negative.",
+          "title": "Highest and lowest broadcasting channels for a POVM (Mitra, §III.A)",
+          "value": "A highest element would generate every channel broadcasting the observable by nondisturbing precomposition. A lowest element would be obtainable from every such channel by that operation. The two existence questions test whether the entire set has either of these forms of universality."
+        },
+        "zh": {
+          "statement": "设 $A$ 是有限维希尔伯特空间上的有限结果可观测量，且广播 $A$ 的信道集合 $\\mathscr{B}(A)$ 非空。对 $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$，若存在对 $A$ 无扰动的信道 $\\Theta$，使得 $\\Lambda_1=\\Lambda_2\\circ\\Theta$，则记 $\\Lambda_1\\preceq_A\\Lambda_2$。\n\nMitra 分别问 $\\mathscr{B}(A)$ 是否总有最高元、是否总有最低元。本题的 Lean 目标问每个这样的 $A$ 是否至少有其中一种极值。用公式表示，是否对每个这样的 $A$ 都有\n$$\n(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)\n\\ \\lor\\\n(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)?\n$$\n无扰动信道可随 $\\Lambda$ 选取。只要有一个可观测量的广播信道集合非空且没有任何一种极值，就能否证该目标并同时否定原文两问。",
+          "title": "POVM 广播信道的最高元与最低元（Mitra，第 III.A 节）",
+          "value": "若有最高元，它可通过无扰动前复合生成广播该可观测量的所有信道。若有最低元，所有这些信道都可通过该运算得到它。两问检验广播信道集合是否具有这两种普适性中的任何一种。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arindam Mitra"
+        ],
+        "locator": "arXiv:2101.05752v4, §III.A, p. 5, right column, the paragraph after Proposition 4. Restated in §IV, p. 9, right column, the item beginning “Firstly”.",
+        "path": "README.md",
+        "prior_credit": "Mitra poses both extremum questions in §III.A. Proposition 4 shows that precomposition by a channel nondisturbing for the observable preserves broadcasting. TrureTuring's cited fixed Lean declaration refutes both universal existence claims using a single three-dimensional two-outcome observable.",
+        "revision": "8d2811afca5bf4e71555301517c4dec7cb05643a",
+        "sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434"
+      },
+      "state": "preparing",
+      "target_digest": "28f8a982cc1928f0eac562dd6a212b3f53cb10a5412d363451a304afb4526ab2"
+    }
+  }
 }
