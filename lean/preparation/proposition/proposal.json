@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a finite-dimensional complex Hilbert space. The observable $A=\\{A_x\\}_{x\\in X}$ is a POVM with finitely many outcomes. Each $A_x$ is positive semidefinite and $\\sum_{x\\in X}A_x=I_H$.",
+      "id": "finite-povm",
+      "lean_fragment": "def MitraBroadcastingExtrema.IsPOVM {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $\\rho$ is positive semidefinite with trace one.",
+      "id": "density",
+      "lean_fragment": "def MitraBroadcastingExtrema.IsDensity {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel is a completely positive trace-preserving linear map. Equivalently, in finite dimensions its action is $\\Phi(T)=\\sum_j K_j T K_j^\\dagger$ with $\\sum_j K_j^\\dagger K_j=I_H$.",
+      "id": "channel",
+      "lean_fragment": "def MitraBroadcastingExtrema.IsChannel {d : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix ι ι ℂ) : Prop :=\n  ∃ (k : ℕ) (K : Fin k → Matrix ι (Fin d) ℂ),\n    (∑ j, (K j)ᴴ * K j = 1) ∧\n    (∀ X, Φ X = ∑ j, K j * X * (K j)ᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel $\\Lambda$ from $H$ to $H\\otimes H$ broadcasts $A$ if for every state $\\rho$ and outcome $x$,\n$$\n\\operatorname{Tr}[\\Lambda(\\rho)(A_x\\otimes I_H)]\n=\\operatorname{Tr}(\\rho A_x)\n=\\operatorname{Tr}[\\Lambda(\\rho)(I_H\\otimes A_x)]\n$$",
+      "id": "broadcasting",
+      "lean_fragment": "def MitraBroadcastingExtrema.Broadcasts {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Λ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  MitraBroadcastingExtrema.IsChannel Λ ∧ ∀ ρ, MitraBroadcastingExtrema.IsDensity ρ → ∀ x,\n    Matrix.trace (Λ ρ * (A x ⊗ₖ (1 : Matrix (Fin d) (Fin d) ℂ))) = Matrix.trace (ρ * A x) ∧\n    Matrix.trace (Λ ρ * ((1 : Matrix (Fin d) (Fin d) ℂ) ⊗ₖ A x)) = Matrix.trace (ρ * A x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel $\\Theta$ from $H$ to itself is nondisturbing for $A$ if $\\operatorname{Tr}(\\Theta(\\rho)A_x)=\\operatorname{Tr}(\\rho A_x)$ for every state $\\rho$ and outcome $x$.",
+      "id": "nondisturbance",
+      "lean_fragment": "def MitraBroadcastingExtrema.Nondisturbing {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Θ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  MitraBroadcastingExtrema.IsChannel Θ ∧ ∀ ρ, MitraBroadcastingExtrema.IsDensity ρ → ∀ x,\n    Matrix.trace (Θ ρ * A x) = Matrix.trace (ρ * A x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$, write $\\Lambda_1\\preceq_A\\Lambda_2$ if $\\Lambda_1=\\Lambda_2\\circ\\Theta$ for some channel $\\Theta$ that is nondisturbing for $A$.",
+      "id": "precomposition",
+      "lean_fragment": "def MitraBroadcastingExtrema.ConstructedFrom {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Λ₁ Λ₂ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ∃ Θ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ,\n    MitraBroadcastingExtrema.Nondisturbing A Θ ∧ Λ₁ = Λ₂ ∘ Θ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)",
+      "id": "highest",
+      "lean_fragment": "def MitraBroadcastingExtrema.HasHighest {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ H : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    MitraBroadcastingExtrema.Broadcasts A H ∧\n      ∀ Λ, MitraBroadcastingExtrema.Broadcasts A Λ →\n        MitraBroadcastingExtrema.ConstructedFrom A Λ H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)",
+      "id": "lowest",
+      "lean_fragment": "def MitraBroadcastingExtrema.HasLowest {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ L : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    MitraBroadcastingExtrema.Broadcasts A L ∧\n      ∀ Λ, MitraBroadcastingExtrema.Broadcasts A Λ →\n        MitraBroadcastingExtrema.ConstructedFrom A L Λ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite-outcome observable $A$ on a finite-dimensional Hilbert space, let $\\mathscr{B}(A)$ be the nonempty set of all channels that broadcast $A$. For $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$, write $\\Lambda_1\\preceq_A\\Lambda_2$ if $\\Lambda_1=\\Lambda_2\\circ\\Theta$ for some channel $\\Theta$ that is nondisturbing for $A$.\n\nMitra asks whether $\\mathscr{B}(A)$ always has a highest element and whether it always has a lowest element. The joint Lean target asks whether every such $A$ has at least one of the two extrema. In symbols, does every such $A$ satisfy\n$$\n(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)\n\\ \\lor\\\n(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)?\n$$\nThe nondisturbing channel may depend on $\\Lambda$. A single observable with a nonempty broadcasting-channel set and neither extremum refutes this target and answers both questions in the negative.",
+      "id": "joint-target",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    MitraBroadcastingExtrema.IsPOVM A →\n    (∃ Λ, MitraBroadcastingExtrema.Broadcasts A Λ) →\n    MitraBroadcastingExtrema.HasHighest A ∨ MitraBroadcastingExtrema.HasLowest A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d2811afca5bf4e71555301517c4dec7cb05643a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks whether every finite POVM admitting a broadcasting channel has at least one of the two extrema. One broadcastable observable with neither extremum answers both source questions negatively.",
+      "credit": "Arindam Mitra posed both questions in §III.A after Proposition 4 and restated them in §IV. The fixed TrureTuring declaration supplies the later formal refutation with one three-dimensional two-outcome POVM.",
+      "motivation": "For one observable, nondisturbing precomposition preserves broadcasting. Mitra asks whether all broadcasting channels for that observable can be generated from a single one, or can generate a common one.",
+      "statement": "For a finite-outcome observable $A$ on a finite-dimensional Hilbert space, let $\\mathscr{B}(A)$ be the nonempty set of all channels that broadcast $A$. For $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$, write $\\Lambda_1\\preceq_A\\Lambda_2$ if $\\Lambda_1=\\Lambda_2\\circ\\Theta$ for some channel $\\Theta$ that is nondisturbing for $A$.\n\nMitra asks whether $\\mathscr{B}(A)$ always has a highest element and whether it always has a lowest element. The joint Lean target asks whether every such $A$ has at least one of the two extrema. In symbols, does every such $A$ satisfy\n$$\n(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)\n\\ \\lor\\\n(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)?\n$$\nThe nondisturbing channel may depend on $\\Lambda$. A single observable with a nonempty broadcasting-channel set and neither extremum refutes this target and answers both questions in the negative.",
+      "title": "Highest and lowest broadcasting channels for a POVM (Mitra, §III.A)"
+    },
+    "zh": {
+      "contribution": "冻结目标问，每个存在广播信道的有限维有限结果 POVM 是否至少有一种极值。一个可广播且没有任何一种极值的可观测量便同时否定原文两问。",
+      "credit": "Arindam Mitra 在第 III.A 节命题 4 后提出两问，并在第 IV 节重述。TrureTuring 的固定 Lean 声明以同一个三维、两结果 POVM 给出后来的形式化否证。",
+      "motivation": "对可观测量无扰动的前置信道会保持广播性。Mitra 问能否从同一个广播信道生成所有广播信道，以及能否从所有广播信道生成同一个广播信道。",
+      "statement": "设 $A$ 是有限维希尔伯特空间上的有限结果可观测量，且广播 $A$ 的信道集合 $\\mathscr{B}(A)$ 非空。对 $\\Lambda_1,\\Lambda_2\\in\\mathscr{B}(A)$，若存在对 $A$ 无扰动的信道 $\\Theta$，使得 $\\Lambda_1=\\Lambda_2\\circ\\Theta$，则记 $\\Lambda_1\\preceq_A\\Lambda_2$。\n\nMitra 分别问 $\\mathscr{B}(A)$ 是否总有最高元、是否总有最低元。本题的 Lean 目标问每个这样的 $A$ 是否至少有其中一种极值。用公式表示，是否对每个这样的 $A$ 都有\n$$\n(\\exists G\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ \\Lambda\\preceq_A G)\n\\ \\lor\\\n(\\exists L\\in\\mathscr{B}(A),\\ \\forall\\Lambda\\in\\mathscr{B}(A),\\ L\\preceq_A\\Lambda)?\n$$\n无扰动信道可随 $\\Lambda$ 选取。只要有一个可观测量的广播信道集合非空且没有任何一种极值，就能否证该目标并同时否定原文两问。",
+      "title": "POVM 广播信道的最高元与最低元（Mitra，第 III.A 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192454-F0FE-MitraBroadcastingChannelExtrema",
+  "review_scope": {
+    "boundary_cases": "Nonempty broadcasting excludes vacuous testing of extrema in an empty set. For positive dimension an empty family fails the identity-sum test. In dimension zero the unique map on the zero operator space supplies both extrema for each admitted family.",
+    "correspondence": {
+      "conclusion": "The conclusion is the disjunction of an actual greatest broadcasting channel and an actual least broadcasting channel for each eligible observable, with a fresh comparison witness available for every quantified channel.",
+      "correspondence": "A matrix basis gives the Fin-indexed input and tensor output. The trace-chain and the two component equalities are equivalent, and Theta acts on the input before the second channel. Density matrices span the operator space over the complex numbers, so channel equality on states extends to the Lean equality of maps.",
+      "definitions": "The manuscript expands finite POVMs, density matrices and finite-dimensional CPTP channels. Definition 3 and equation (5) give the two broadcasting trace constraints. Definition 8 and equation (22) give the nondisturbance constraint.",
+      "hypotheses": "The target ranges over finite-dimensional complex observables with finitely many outcomes and assumes a POVM and the existence of a broadcasting channel for that POVM.",
+      "reviewer": "site-review-rqJnPrBPuyKHYU0y9InZq2V3JqF5fHxDA_c7W1EZF14",
+      "scope": "This target covers precisely the pair of extremum questions in §III.A through the explicit pointwise disjunction in the frozen manuscript. A common counterexample disproves both universal existence claims. The paper supplies the questions, and TrureTuring supplies the later refutation.",
+      "source_statement": "Mitra §III.A, page 5, right column after Proposition 4 asks about a channel generating all others and a channel obtainable from all others. The opening item on page 9 repeats these questions."
+    },
+    "dependencies": "The target imports Mathlib for matrix positivity, finite sums, adjoint, trace and Kronecker product. Finite-dimensional Kraus representation relates these definitions to the paper, and Proposition 4 confirms the direction of precomposition.",
+    "domains": "Input operators are square complex matrices on Fin d, outcome labels range over Fin m, and broadcasting outputs are square matrices on Fin d × Fin d. Theta is a self-channel, while the rectangular Kraus matrices have input columns and output rows.",
+    "nonvacuity": "The paper considers observables with channels that broadcast them. The fixed refutation exhibits a genuine broadcastable observable in dimension three with two outcomes, so the hypotheses can hold simultaneously.",
+    "preparer": "site-publication-8d2811afca5bf4e71555301517c4dec7cb05643a",
+    "reviewer": "site-review-rqJnPrBPuyKHYU0y9InZq2V3JqF5fHxDA_c7W1EZF14",
+    "source_sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434",
+    "target_digest": "28f8a982cc1928f0eac562dd6a212b3f53cb10a5412d363451a304afb4526ab2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arindam Mitra"
+    ],
+    "locator": "arXiv:2101.05752v4, §III.A, p. 5, right column, the paragraph after Proposition 4. Restated in §IV, p. 9, right column, the item beginning “Firstly”.",
+    "path": "README.md",
+    "prior_credit": "Mitra poses both extremum questions in §III.A. Proposition 4 shows that precomposition by a channel nondisturbing for the observable preserves broadcasting. TrureTuring's cited fixed Lean declaration refutes both universal existence claims using a single three-dimensional two-outcome observable.",
+    "revision": "8d2811afca5bf4e71555301517c4dec7cb05643a",
+    "sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434"
+  },
+  "source_digest": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434",
+  "sources": {
+    "README.md": {
+      "sha256": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker ComplexOrder MatrixOrder\n\ndef MitraBroadcastingExtrema.IsPOVM {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1\n\ndef MitraBroadcastingExtrema.IsDensity {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\ndef MitraBroadcastingExtrema.IsChannel {d : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (Φ : Matrix (Fin d) (Fin d) ℂ → Matrix ι ι ℂ) : Prop :=\n  ∃ (k : ℕ) (K : Fin k → Matrix ι (Fin d) ℂ),\n    (∑ j, (K j)ᴴ * K j = 1) ∧\n    (∀ X, Φ X = ∑ j, K j * X * (K j)ᴴ)\n\ndef MitraBroadcastingExtrema.Broadcasts {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Λ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  MitraBroadcastingExtrema.IsChannel Λ ∧ ∀ ρ, MitraBroadcastingExtrema.IsDensity ρ → ∀ x,\n    Matrix.trace (Λ ρ * (A x ⊗ₖ (1 : Matrix (Fin d) (Fin d) ℂ))) = Matrix.trace (ρ * A x) ∧\n    Matrix.trace (Λ ρ * ((1 : Matrix (Fin d) (Fin d) ℂ) ⊗ₖ A x)) = Matrix.trace (ρ * A x)\n\ndef MitraBroadcastingExtrema.Nondisturbing {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Θ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  MitraBroadcastingExtrema.IsChannel Θ ∧ ∀ ρ, MitraBroadcastingExtrema.IsDensity ρ → ∀ x,\n    Matrix.trace (Θ ρ * A x) = Matrix.trace (ρ * A x)\n\ndef MitraBroadcastingExtrema.ConstructedFrom {d m : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (Λ₁ Λ₂ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ∃ Θ : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ,\n    MitraBroadcastingExtrema.Nondisturbing A Θ ∧ Λ₁ = Λ₂ ∘ Θ\n\ndef MitraBroadcastingExtrema.HasHighest {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ H : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    MitraBroadcastingExtrema.Broadcasts A H ∧\n      ∀ Λ, MitraBroadcastingExtrema.Broadcasts A Λ →\n        MitraBroadcastingExtrema.ConstructedFrom A Λ H\n\ndef MitraBroadcastingExtrema.HasLowest {d m : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ L : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n    MitraBroadcastingExtrema.Broadcasts A L ∧\n      ∀ Λ, MitraBroadcastingExtrema.Broadcasts A Λ →\n        MitraBroadcastingExtrema.ConstructedFrom A L Λ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    MitraBroadcastingExtrema.IsPOVM A →\n    (∃ Λ, MitraBroadcastingExtrema.Broadcasts A Λ) →\n    MitraBroadcastingExtrema.HasHighest A ∨ MitraBroadcastingExtrema.HasLowest A\n",
+    "state": "preparing",
+    "target_digest": "28f8a982cc1928f0eac562dd6a212b3f53cb10a5412d363451a304afb4526ab2"
+  },
+  "target_id": "proposition"
+}
