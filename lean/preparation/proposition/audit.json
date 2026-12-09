@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In positive dimension an empty outcome family cannot sum to the identity. The zero-dimensional convention is covered by the joint-target clause.",
+      "clause": "finite-povm",
+      "conclusion": "The family admitted by IsPOVM implements exactly the finite positive operator-valued measure described in the definitions.",
+      "definitions": "Choosing an orthonormal basis and relabeling the outcomes gives square matrices on Fin d indexed by Fin m. IsPOVM records positivity and the identity sum.",
+      "dependencies": "This clause uses finite sums and positive semidefiniteness of complex matrices from Mathlib.",
+      "hypotheses": "Every effect is positive semidefinite, and the sum over all outcomes equals the input identity. The target separately requires a broadcasting witness.",
+      "nonvacuity": "The identity-only one-outcome measurement in dimension one satisfies this predicate and admits a broadcasting channel.",
+      "quantifiers": "The outer target ranges over each finite dimension and outcome count, then over every complex matrix family indexed by the outcomes.",
+      "scope_and_credit": "Mitra specifies the finite dimension and finite outcomes in §II.A. The manuscript spells out the standard POVM conditions in matrix form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the unique matrix has trace zero. In positive dimension density operators include rank-one projections.",
+      "clause": "density",
+      "conclusion": "The trace identities in the subsequent predicates therefore concern precisely the density operators on the input space.",
+      "definitions": "IsDensity combines matrix positive semidefiniteness with the trace-one normalization stated in the manuscript.",
+      "dependencies": "The density predicate depends on Mathlib matrix trace, the complex scalar one, and matrix positive semidefiniteness.",
+      "hypotheses": "A test input is subject to both conditions simultaneously. Hermiticity is included in Mathlib matrix positive semidefiniteness.",
+      "nonvacuity": "An orthogonal projection onto a one-dimensional subspace has trace one and supplies a legitimate test state.",
+      "quantifiers": "Broadcasts and Nondisturbing each test every complex square matrix satisfying IsDensity before quantifying over outcomes.",
+      "scope_and_credit": "Mitra uses S(H) for the density matrices in §II.B. The positivity and trace conditions expand that notation in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rectangular form covers both H to H and H to the tensor square. The zero-input carrier admits the unique map with an empty Kraus sum.",
+      "clause": "channel",
+      "conclusion": "The two equalities express the finite-dimensional Kraus characterization of completely positive trace-preserving linear maps.",
+      "definitions": "K j has output rows and input columns. The adjoint product K j conjugate-transposed times K j is square on the input space.",
+      "dependencies": "The finite-dimensional Kraus representation identifies the CPTP terminology with the matrix operations in IsChannel.",
+      "hypotheses": "The normalization is a sum over the same Kraus index as the action formula and equals the identity on the input carrier.",
+      "nonvacuity": "The singleton identity Kraus family implements the identity channel whenever the input and output carriers are the same.",
+      "quantifiers": "A channel admits some finite Kraus family, and the displayed Kraus action holds for every input matrix T.",
+      "scope_and_credit": "Mitra specifies CPTP maps in §II.B. The Kraus characterization is the formalization convention stated in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two tensor factors are distinct in the definition. An observable with one effect equal to the identity imposes only the trace constraints.",
+      "clause": "broadcasting",
+      "conclusion": "Broadcasts equates each marginal measurement probability with the input probability, which gives the displayed chain by equality symmetry and transitivity.",
+      "definitions": "The output is indexed by Fin d × Fin d. Kronecker multiplication with the identity inserts the observable effect on one factor.",
+      "dependencies": "The definition uses IsChannel, IsDensity, trace, and the two ordered placements of the Kronecker factors.",
+      "hypotheses": "The candidate map is a channel to the tensor square and the tested input satisfies IsDensity.",
+      "nonvacuity": "The fixed upstream witness includes a broadcasting channel for its two-outcome observable, and dimension one also admits a simple witness.",
+      "quantifiers": "For a fixed observable and channel, both displayed equalities hold for every density matrix and every outcome of that observable.",
+      "scope_and_credit": "The corresponding source is Mitra §II.D.1, Definition 3 and equation (5), with the output carrier from Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition also applies to trivial effects and to states of any rank. The equivalent dual condition in equation (23) fixes each effect.",
+      "clause": "nondisturbance",
+      "conclusion": "The trace after applying Theta equals the original trace, agreeing with equation (22) with its equality reversed.",
+      "definitions": "Theta goes from the input matrix carrier to itself and keeps the Born probability of every effect unchanged.",
+      "dependencies": "Nondisturbing uses IsChannel and IsDensity on the input carrier, along with ordinary multiplication and matrix trace.",
+      "hypotheses": "Theta must be CPTP, and the matrix tested by the displayed equation is a density operator.",
+      "nonvacuity": "The identity channel is nondisturbing for every observable and supplies a witness for reflexivity of the comparison.",
+      "quantifiers": "For a fixed observable and self-channel, the equality is required for every density matrix and every outcome.",
+      "scope_and_credit": "This is Mitra §III.A, Definition 8 and equation (22). Equation (23) states the equivalent effect condition in the dual picture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity precomposition is allowed. The witness preserves the same measurement; no antisymmetry or quotient assumption is needed to ask for extrema.",
+      "clause": "precomposition",
+      "conclusion": "Lambda one equals Lambda two composed with Theta. Linear extension from density matrices gives the function equality on all matrices used by Lean.",
+      "definitions": "ConstructedFrom places the constructed channel in its first argument. Theta acts before the generating channel in its second argument.",
+      "dependencies": "The comparison uses Nondisturbing and function composition. Proposition 4 gives closure under this operation.",
+      "hypotheses": "The comparison is used on pairs in the broadcasting set, and its witness is nondisturbing for the very same observable.",
+      "nonvacuity": "Every broadcasting channel is comparable with itself via the nondisturbing identity self-channel.",
+      "quantifiers": "For each compared pair of broadcasting channels, there exists a self-channel Theta that may depend on the pair.",
+      "scope_and_credit": "Mitra §III.A uses nondisturbing concatenation immediately after Proposition 4. Section II.B gives the convention for channel composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes G itself, for which the identity self-channel is a comparison witness.",
+      "clause": "highest",
+      "conclusion": "Every tested channel is obtained as G composed with its chosen Theta. The displayed relation is Lambda below G.",
+      "definitions": "Highest means Lambda is ConstructedFrom G for every Lambda, with Lambda in the first argument and G in the second.",
+      "dependencies": "HasHighest depends on Broadcasts and ConstructedFrom with the quantified channel as the first channel argument.",
+      "hypotheses": "Both G and each tested Lambda broadcast the fixed observable. Each witness is nondisturbing for that observable.",
+      "nonvacuity": "A highest channel must be a member of the broadcasting set, so empty-set universal comparisons cannot provide one.",
+      "quantifiers": "There exists one broadcasting channel G such that for every broadcasting channel Lambda there exists a comparison witness Theta.",
+      "scope_and_credit": "Mitra asks this first question on page 5 and calls the same extremum greatest in the conclusion on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes L, for which precomposition by the identity supplies the self-comparison.",
+      "clause": "lowest",
+      "conclusion": "The fixed L is obtained as Lambda composed with the witness for each Lambda. The displayed relation is L below Lambda.",
+      "definitions": "Lowest means L is ConstructedFrom every Lambda, with L in the first argument and Lambda in the second.",
+      "dependencies": "HasLowest uses Broadcasts and ConstructedFrom with the prospective lowest member as the first channel argument.",
+      "hypotheses": "Both L and each generating Lambda broadcast the fixed observable. The comparison witness must preserve that observable.",
+      "nonvacuity": "A lowest channel must itself broadcast the observable, so its existence requires an actual member of the broadcasting set.",
+      "quantifiers": "There exists one broadcasting channel L such that for every broadcasting channel Lambda there exists a comparison witness Theta.",
+      "scope_and_credit": "Mitra asks this second question on page 5 and explicitly mentions the lowest element again in the conclusion on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive dimension excludes an empty POVM. In dimension zero the unique map gives a singleton broadcasting set for each admissible family and supplies both extrema.",
+      "clause": "joint-target",
+      "conclusion": "The frozen proposition places highest or lowest inside the universal quantifier. Its negation is witnessed by one broadcastable POVM with neither extremum.",
+      "definitions": "The two predicates express existence of a greatest and a least member of the same broadcasting set under nondisturbing precomposition.",
+      "dependencies": "The target assembles IsPOVM, Broadcasts, HasHighest, and HasLowest. The fixed upstream refutation is cited separately from the target.",
+      "hypotheses": "The antecedents require a genuine POVM and at least one channel broadcasting it. Both disjuncts use that exact observable.",
+      "nonvacuity": "The fixed TrureTuring result exhibits a broadcastable three-dimensional POVM with two outcomes, so the antecedents are jointly realizable.",
+      "quantifiers": "For every finite dimension, outcome count, and observable matrix family, the disjunction is tested after the two antecedents hold.",
+      "scope_and_credit": "Mitra posed the individual existence questions. The frozen manuscript states the joint formulation explicitly, and TrureTuring supplies the common counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1e54d867ba7bfede4e672c16e655eeaffe2bedbef6bf1fda0ee5765f53ea2c5",
+  "repository": "lean4human/L4H-20261209-192454-F0FE-MitraBroadcastingChannelExtrema",
+  "reviewer_operation": "site-review-rqJnPrBPuyKHYU0y9InZq2V3JqF5fHxDA_c7W1EZF14",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions account for the finite POVM and state domains, the CPTP channel convention, preservation of both marginals, and nondisturbance of the same observable. Proposition 4 fixes the direction of concatenation. Both source questions are carried through separately into the highest and lowest predicates, and the manuscript explicitly joins them as a pointwise disjunction restricted to observables with a broadcasting channel.",
+  "source_digest": "259f016c29c9fe4884f145353af784d122146d064e9ff87ba4e626e2e961e434",
+  "target_id": "proposition"
+}
